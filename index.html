@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhinandan Nuli — Senior AI Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #020617; color: #f8fafc; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .amber-gradient {
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* Nav */
+    .nav-bg { background: transparent; transition: background 0.3s, border-color 0.3s; }
+    .nav-bg.scrolled { background: rgba(2,6,23,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Section divider */
+    .section-divider { border-top: 1px solid rgba(255,255,255,0.06); }
+
+    /* Project cards */
+    .project-card { border: 1px solid rgba(255,255,255,0.07); background: rgba(15,23,42,0.6); transition: border-color 0.2s; }
+    .project-card:hover { border-color: rgba(251,191,36,0.2); }
+
+    /* Skill badge */
+    .sbadge {
+      display: inline-flex; align-items: center;
+      background: rgba(30,41,59,0.7); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px; padding: 3px 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #94a3b8;
+    }
+    .sbadge.hi { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.2); color: #fbbf24; }
+
+    /* Glow blob */
+    .hero-glow { position: absolute; top: -10%; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse at center, rgba(251,191,36,0.05) 0%, transparent 70%); pointer-events: none; }
+
+    /* Mini project card in hero */
+    .mini-card { border: 1px solid rgba(255,255,255,0.07); background: rgba(15,23,42,0.8); border-radius: 12px; padding: 16px; transition: border-color 0.2s, background 0.2s; }
+    .mini-card:hover { border-color: rgba(251,191,36,0.2); background: rgba(15,23,42,1); }
+
+    /* Number highlight */
+    .stat-num { font-size: 2rem; font-weight: 700; line-height: 1; }
+
+    /* CTA button */
+    .btn-primary { background: #f59e0b; color: #0f172a; font-weight: 600; font-size: 0.875rem; padding: 11px 22px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s; text-decoration: none; }
+    .btn-primary:hover { background: #fbbf24; }
+    .btn-ghost { border: 1px solid rgba(255,255,255,0.15); color: #fff; font-weight: 600; font-size: 0.875rem; padding: 11px 22px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: border-color 0.15s, background 0.15s; text-decoration: none; }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.05); }
+    .btn-sm { font-size: 0.78rem; padding: 7px 14px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; font-weight: 500; text-decoration: none; transition: all 0.15s; }
+    .btn-sm.ghost { border: 1px solid rgba(255,255,255,0.12); color: #94a3b8; }
+    .btn-sm.ghost:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════ NAV ═══════════════════ -->
+  <header id="nav" class="nav-bg fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
+
+      <a href="#" class="mono text-sm font-medium text-white">
+        abhinandan<span class="text-amber-400">.</span>nuli
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#about"    class="text-sm text-slate-400 hover:text-white transition-colors">About</a>
+        <a href="#projects" class="text-sm text-slate-400 hover:text-white transition-colors">Projects</a>
+        <a href="#skills"   class="text-sm text-slate-400 hover:text-white transition-colors">Skills</a>
+        <a href="#contact"  class="text-sm text-slate-400 hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <!-- GitHub -->
+        <a href="https://github.com/AbhinandanN2025" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition-colors" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/abhinandan-nuli/" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition-colors" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#contact" class="btn-primary" style="padding:8px 18px;font-size:0.8rem;">Hire me</a>
+      </div>
+
+      <button id="mobileBtn" class="md:hidden text-slate-400 hover:text-white p-1">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-slate-950 px-6 py-4 space-y-3">
+      <a href="#about"    class="block text-sm text-slate-300 hover:text-white py-1">About</a>
+      <a href="#projects" class="block text-sm text-slate-300 hover:text-white py-1">Projects</a>
+      <a href="#skills"   class="block text-sm text-slate-300 hover:text-white py-1">Skills</a>
+      <a href="#contact"  class="block text-sm text-slate-300 hover:text-white py-1">Contact</a>
+    </div>
+  </header>
+
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <div class="hero-glow"></div>
+
+    <div class="mx-auto max-w-6xl px-6 w-full py-20 lg:py-0">
+      <div class="grid lg:grid-cols-[1fr_420px] gap-14 items-center">
+
+        <!-- Left -->
+        <div>
+          <p class="mono text-amber-400 text-sm mb-5 tracking-wide">Hi, I'm</p>
+
+          <h1 class="text-6xl sm:text-7xl font-bold tracking-tight leading-[1.02] mb-5">
+            Abhinandan<br />
+            <span class="amber-gradient">Nuli</span>
+          </h1>
+
+          <p class="text-xl text-slate-300 font-medium mb-4">
+            Senior AI Engineer &nbsp;·&nbsp; ~7.5 Years
+          </p>
+
+          <p class="text-slate-400 text-base leading-relaxed max-w-lg mb-8">
+            MS in Applied Artificial Intelligence from Stevens Institute of Technology. I specialise in building production AI systems — RAG pipelines, fine-tuning small language models, real-time streaming pipelines — and documenting the engineering decisions behind them with the rigour a serious team would expect.
+          </p>
+
+          <div class="flex flex-wrap gap-3 mb-10">
+            <a href="#projects" class="btn-primary">
+              View Projects
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" /></svg>
+            </a>
+            <a href="mailto:abhinandan.nuli26@gmail.com" class="btn-ghost">Get in touch</a>
+          </div>
+
+          <!-- Compact credential strip -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500 border-t border-white/6 pt-6">
+            <span class="flex items-center gap-1.5">
+              <span class="text-amber-400">◆</span> Stevens Institute of Technology
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="text-amber-400">◆</span> MS Applied Artificial Intelligence
+            </span>
+            <span class="flex items-center gap-1.5">
+              <span class="text-amber-400">◆</span> GenAI · RAG · Fine-tuning · Voice AI
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: project preview cards -->
+        <div class="flex flex-col gap-3">
+          <a href="#project-rag" class="mini-card block">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="mono text-xs text-slate-500">01 · Projects 1 + 3</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/15">RAG · Observability</span>
+            </div>
+            <p class="text-sm font-semibold text-white mb-1">Production-Grade RAG System</p>
+            <p class="text-xs text-slate-500 leading-relaxed">Hybrid retrieval, cross-encoder reranking, citation enforcement, and a CI eval gate — on 161 real IKEA documents.</p>
+          </a>
+
+          <a href="#project-local" class="mini-card block">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="mono text-xs text-slate-500">02 · Projects 2 + 4</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/15">Local AI · Fine-tuning</span>
+            </div>
+            <p class="text-sm font-semibold text-white mb-1">Offline AI + QLoRA Fine-Tuning</p>
+            <p class="text-xs text-slate-500 leading-relaxed">Fully offline complaint classifier, then fine-tuned a 3B model to match a 7B's accuracy using QLoRA on a T4 GPU.</p>
+          </a>
+
+          <a href="#project-voice" class="mini-card block">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="mono text-xs text-slate-500">03 · Project 5</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/15">Real-time · Streaming</span>
+            </div>
+            <p class="text-sm font-semibold text-white mb-1">Real-Time Voice Assistant</p>
+            <p class="text-xs text-slate-500 leading-relaxed">WebSocket pipeline — Deepgram ASR → Claude → Cartesia TTS — with per-component latency tracking and graceful degradation.</p>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ ABOUT ═══════════════════ -->
+  <section id="about" class="section-divider py-24 sm:py-32">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+        <div>
+          <p class="mono text-amber-400 text-xs tracking-widest uppercase mb-5">About me</p>
+          <h2 class="text-4xl font-bold tracking-tight mb-6">
+            I build systems that work<br />
+            <span class="amber-gradient">outside the notebook</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed mb-5">
+            Most AI projects live and die in demos. The retrieval looks good on five examples, the generation sounds plausible, and nobody asks what happens when the documents don't have the answer. I find that question interesting — and answering it is most of the work.
+          </p>
+          <p class="text-slate-400 leading-relaxed mb-5">
+            Over ~7.5 years across healthcare, insurance, and AI consulting, I've built and deployed models from statistical analysis at iMed Global to segmenting 300 million Americans for Cigna's marketing engine to production RAG systems at Citadel and Jalla Labs. Each role moved closer to the question: <em class="text-slate-300">not whether the model trains, but whether the system holds up</em>.
+          </p>
+          <p class="text-slate-400 leading-relaxed">
+            The five projects here are my answer to that question. They're built to be readable, reproducible, and honest — including about what didn't work.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3">
+            <div class="flex items-start gap-3 text-sm">
+              <span class="text-amber-400 mt-0.5 flex-none">→</span>
+              <div><span class="text-white font-medium">Stevens Institute of Technology</span><span class="text-slate-500"> — MS in Applied Artificial Intelligence, 2021</span></div>
+            </div>
+            <div class="flex items-start gap-3 text-sm">
+              <span class="text-amber-400 mt-0.5 flex-none">→</span>
+              <div><span class="text-white font-medium">Aegis School of Data Science</span><span class="text-slate-500"> — PG Diploma in Data Science & Business Analytics, 2018</span></div>
+            </div>
+            <div class="flex items-start gap-3 text-sm">
+              <span class="text-amber-400 mt-0.5 flex-none">→</span>
+              <div><span class="text-white font-medium">Bengaluru, India</span><span class="text-slate-500"> — Open to remote and relocation</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: four principles -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-xl border border-white/7 bg-slate-900/50 p-5">
+            <div class="text-2xl mb-3">📐</div>
+            <h3 class="text-sm font-semibold text-white mb-1.5">Evaluation-first</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Every project has a measurable eval suite — not just "it works", but golden datasets and regression gates in CI.</p>
+          </div>
+          <div class="rounded-xl border border-white/7 bg-slate-900/50 p-5">
+            <div class="text-2xl mb-3">🔒</div>
+            <h3 class="text-sm font-semibold text-white mb-1.5">Privacy-first AI</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Built a fully offline AI assistant — no data leaves the machine. Understands when local inference is the right call.</p>
+          </div>
+          <div class="rounded-xl border border-white/7 bg-slate-900/50 p-5">
+            <div class="text-2xl mb-3">📊</div>
+            <h3 class="text-sm font-semibold text-white mb-1.5">Observability</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Tracing, P95 latency, cost-per-request — instrumented from day one, because 70% of the work is knowing if it's working.</p>
+          </div>
+          <div class="rounded-xl border border-white/7 bg-slate-900/50 p-5">
+            <div class="text-2xl mb-3">📝</div>
+            <h3 class="text-sm font-semibold text-white mb-1.5">Decisions documented</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Every architectural choice is written up — why this tool, why not the obvious alternative, what the tradeoff was.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ PROJECTS ═══════════════════ -->
+  <section id="projects" class="section-divider py-24 sm:py-32">
+    <div class="mx-auto max-w-6xl px-6">
+
+      <div class="mb-16">
+        <p class="mono text-amber-400 text-xs tracking-widest uppercase mb-5">Portfolio Projects</p>
+        <h2 class="text-4xl font-bold tracking-tight max-w-xl">
+          Five projects. Three problem domains.<br />
+          <span class="amber-gradient">All production-grade.</span>
+        </h2>
+        <p class="text-slate-400 mt-4 max-w-lg text-sm leading-relaxed">
+          Built end-to-end with the discipline of a real engineering team: documented decisions, automated evaluation, and honest write-ups of what worked and what didn't.
+        </p>
+      </div>
+
+
+      <!-- ─── Project 1: RAG + Observability ─── -->
+      <div id="project-rag" class="project-card rounded-2xl overflow-hidden mb-10">
+        <!-- Header bar -->
+        <div class="px-8 pt-8 pb-6 border-b border-white/6">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="mono text-xs text-slate-500">Projects 1 + 3</span>
+            <span class="w-px h-3 bg-white/15"></span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/15 font-medium">RAG</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-400 border border-white/8 font-medium">Observability</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-400 border border-white/8 font-medium">CI/CD Eval</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Production-Grade RAG System with Full Observability</h3>
+          <p class="text-slate-400 text-sm max-w-2xl leading-relaxed">
+            A domain-specific document Q&amp;A system built on 161 real IKEA documents. Answers are grounded with citations. If the documents don't support an answer, the system refuses to fabricate one. Project 3 layers full observability, quality tracking, and a CI regression gate on top.
+          </p>
+        </div>
+
+        <!-- Body -->
+        <div class="grid lg:grid-cols-2 gap-0">
+
+          <!-- Left: details -->
+          <div class="px-8 py-7 border-r border-white/6">
+            <p class="mono text-xs text-amber-400 uppercase tracking-wider mb-4">What makes it production-grade</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">3-stage retrieval:</span> BM25 keyword search + semantic vector search fused via Reciprocal Rank Fusion, then re-ranked by a cross-encoder that scores each query–chunk pair together. Each stage measurably improves precision over the previous.</span>
+              </li>
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">Citation enforcement:</span> Post-generation, every claim is checked against the retrieved evidence. Uncited or unsupported claims are rejected — the system doesn't return them.</span>
+              </li>
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">CI regression gate:</span> A golden eval dataset (50–200 Q&amp;A pairs, manually verified) runs on every pull request. If faithfulness drops below threshold, the build fails. This is how production AI teams operate.</span>
+              </li>
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">Observability layer (Project 3):</span> P50/P95 latency, cost-per-request, citation coverage rate — tracked over time with LangSmith. Prompts versioned alongside code.</span>
+              </li>
+            </ul>
+
+            <!-- Numbers -->
+            <div class="grid grid-cols-3 gap-4 p-4 rounded-xl bg-slate-900 border border-white/6 mb-7">
+              <div class="text-center">
+                <div class="stat-num text-white">19,800</div>
+                <div class="text-xs text-slate-500 mt-1">chunks indexed</div>
+              </div>
+              <div class="text-center border-x border-white/6">
+                <div class="stat-num text-white">161</div>
+                <div class="text-xs text-slate-500 mt-1">source documents</div>
+              </div>
+              <div class="text-center">
+                <div class="stat-num" style="font-size:1.4rem;color:#fbbf24;">3-stage</div>
+                <div class="text-xs text-slate-500 mt-1">retrieval pipeline</div>
+              </div>
+            </div>
+
+            <!-- Tech + CTA -->
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="sbadge hi">LangChain</span>
+              <span class="sbadge">ChromaDB</span>
+              <span class="sbadge">Cohere Reranker</span>
+              <span class="sbadge">BM25</span>
+              <span class="sbadge">RAGAS</span>
+              <span class="sbadge">LangSmith</span>
+              <span class="sbadge">FastAPI</span>
+            </div>
+            <a href="https://github.com" target="_blank" rel="noopener" class="btn-sm ghost">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+
+          <!-- Right: architecture diagram -->
+          <div class="px-8 py-7 bg-slate-950/40">
+            <p class="mono text-xs text-slate-500 uppercase tracking-wider mb-5">System Overview</p>
+
+            <div class="space-y-2 mono text-xs mb-6">
+              <div class="flex items-center justify-center"><div class="px-4 py-2 rounded-lg bg-slate-800 border border-white/8 text-slate-200 text-xs w-full text-center">User Query</div></div>
+              <div class="text-center text-slate-600">↓</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="px-3 py-2 rounded-lg bg-blue-950/50 border border-blue-500/20 text-center text-blue-300 text-xs">BM25 Keyword</div>
+                <div class="px-3 py-2 rounded-lg bg-violet-950/50 border border-violet-500/20 text-center text-violet-300 text-xs">Semantic Vector</div>
+              </div>
+              <div class="text-center text-slate-600">↓ Reciprocal Rank Fusion</div>
+              <div class="px-4 py-2 rounded-lg bg-slate-800 border border-white/8 text-slate-200 text-xs text-center">Cross-Encoder Reranker → top 5</div>
+              <div class="text-center text-slate-600">↓</div>
+              <div class="px-4 py-2 rounded-lg bg-amber-950/40 border border-amber-500/20 text-amber-300 text-xs text-center">LLM  ·  "Answer only from context, cite every claim"</div>
+              <div class="text-center text-slate-600">↓</div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="px-3 py-2 rounded-lg bg-green-950/40 border border-green-500/20 text-center text-green-300 text-xs">Citation check</div>
+                <div class="px-3 py-2 rounded-lg bg-green-950/40 border border-green-500/20 text-center text-green-300 text-xs">Grounding check</div>
+              </div>
+            </div>
+
+            <!-- Observability callout -->
+            <div class="rounded-xl bg-amber-500/5 border border-amber-500/15 p-4">
+              <p class="mono text-xs text-amber-400 uppercase tracking-wider mb-3">Observability (Project 3)</p>
+              <div class="mono text-xs text-slate-400 space-y-1.5">
+                <div class="flex justify-between"><span>latency_p95</span><span class="text-green-400">1.48 s</span></div>
+                <div class="flex justify-between"><span>cost_per_request</span><span class="text-green-400">$0.0009</span></div>
+                <div class="flex justify-between"><span>citation_coverage</span><span class="text-green-400">94.2 %</span></div>
+                <div class="flex justify-between"><span>ci_eval_gate</span><span class="text-green-400">PASS ✓</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ─── Project 2: Local AI + Fine-Tuning ─── -->
+      <div id="project-local" class="project-card rounded-2xl overflow-hidden mb-10">
+        <div class="px-8 pt-8 pb-6 border-b border-white/6">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="mono text-xs text-slate-500">Projects 2 + 4</span>
+            <span class="w-px h-3 bg-white/15"></span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/15 font-medium">Local AI</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-400 border border-white/8 font-medium">Fine-Tuning</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-400 border border-white/8 font-medium">QLoRA</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Offline AI Assistant + Fine-Tuning a 3B Model to Match a 7B</h3>
+          <p class="text-slate-400 text-sm max-w-2xl leading-relaxed">
+            Project 2 built a fully offline customer-support classifier — no internet, no external APIs. Project 4 answered a precise engineering question: can a fine-tuned 3B model close the accuracy gap a 7B sets? Using QLoRA on a Kaggle T4 GPU, a fine-tuned Llama 3.2 3B was trained to exactly match Qwen 2.5 7B's category accuracy.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-0">
+          <!-- Left: before/after + pipeline -->
+          <div class="px-8 py-7 border-r border-white/6 bg-slate-950/40">
+            <p class="mono text-xs text-amber-400 uppercase tracking-wider mb-4">Benchmark Results</p>
+            <div class="rounded-xl border border-white/8 overflow-hidden mb-5">
+              <table class="w-full mono text-xs">
+                <thead><tr class="border-b border-white/8 bg-slate-900/60">
+                  <th class="text-left px-4 py-2.5 text-slate-400 font-medium">Model</th>
+                  <th class="text-right px-4 py-2.5 text-slate-400 font-medium">Category</th>
+                  <th class="text-right px-4 py-2.5 text-slate-400 font-medium">JSON</th>
+                </tr></thead>
+                <tbody class="divide-y divide-white/5">
+                  <tr class="bg-slate-900/30"><td class="px-4 py-2.5 text-slate-400">llama3.2:3b (base)</td><td class="px-4 py-2.5 text-right text-red-400">71.4%</td><td class="px-4 py-2.5 text-right text-green-400">100%</td></tr>
+                  <tr class="bg-amber-500/5 border border-amber-500/10"><td class="px-4 py-2.5 text-white font-semibold">llama3.2:3b (fine-tuned)</td><td class="px-4 py-2.5 text-right text-amber-400 font-bold">97.1%</td><td class="px-4 py-2.5 text-right text-green-400">100%</td></tr>
+                  <tr class="bg-slate-900/30"><td class="px-4 py-2.5 text-slate-500">qwen2.5:7b (target)</td><td class="px-4 py-2.5 text-right text-slate-400">97.1%</td><td class="px-4 py-2.5 text-right text-green-400">100%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-500 mb-6">3B model. Consumer hardware. No cloud inference. Gap fully closed.</p>
+
+            <p class="mono text-xs text-amber-400 uppercase tracking-wider mb-3">Inference Pipeline (Project 2)</p>
+            <div class="mono text-xs text-slate-400 space-y-1.5">
+              <div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-slate-600 flex-none"></div><span>Complaint text input</span></div>
+              <div class="ml-4 text-slate-700">↓</div>
+              <div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-purple-400 flex-none"></div><span>Semantic cache <span class="text-slate-600">(cosine ≥ 0.90 → instant return)</span></span></div>
+              <div class="ml-4 text-slate-700">↓ cache miss</div>
+              <div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-none"></div><span>Model router <span class="text-slate-600">(simple → 3B, complex → 7B)</span></span></div>
+              <div class="ml-4 text-slate-700">↓</div>
+              <div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-400 flex-none"></div><span>Structured output + Pydantic schema validation</span></div>
+              <div class="ml-4 text-slate-700">↓</div>
+              <div class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-green-400 flex-none"></div><span>Guaranteed-valid JSON</span></div>
+            </div>
+          </div>
+
+          <!-- Right: fine-tuning detail -->
+          <div class="px-8 py-7">
+            <p class="mono text-xs text-amber-400 uppercase tracking-wider mb-4">Why QLoRA, and how</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">Knowledge distillation:</span> 700 synthetic complaints generated and labeled by qwen2.5:7b — not templates, not human labels. Training signal is aligned with the eval target by design.</span>
+              </li>
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">QLoRA (4-bit NF4, rank-16):</span> ~1.5 GB base + ~40 MB adapter. Trains in under 40 minutes on a free Kaggle T4. Full fine-tuning ruled out — VRAM infeasible. RAG ruled out — not a knowledge gap. Larger model ruled out — defeats the purpose.</span>
+              </li>
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">Honest failure analysis:</span> Escalation accuracy only improved 80% → 82.9% (target: 97.1%). The write-up explains exactly why — multi-variate interaction, noisy silver labels — and what Phase 2 DPO would fix.</span>
+              </li>
+            </ul>
+
+            <div class="grid grid-cols-3 gap-3 p-4 rounded-xl bg-slate-900 border border-white/6 mb-7">
+              <div class="text-center"><div class="stat-num text-amber-400">+25.7</div><div class="text-xs text-slate-500 mt-1">pp accuracy gain</div></div>
+              <div class="text-center border-x border-white/6"><div class="stat-num text-white" style="font-size:1.6rem;">3</div><div class="text-xs text-slate-500 mt-1">epochs to converge</div></div>
+              <div class="text-center"><div class="stat-num text-white">100%</div><div class="text-xs text-slate-500 mt-1">JSON pass rate</div></div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="sbadge hi">QLoRA</span>
+              <span class="sbadge">HuggingFace TRL</span>
+              <span class="sbadge">Llama 3.2 3B</span>
+              <span class="sbadge">Ollama</span>
+              <span class="sbadge">FastAPI</span>
+              <span class="sbadge">Pydantic</span>
+              <span class="sbadge">Kaggle T4</span>
+            </div>
+            <a href="https://github.com" target="_blank" rel="noopener" class="btn-sm ghost">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ─── Project 3: Voice Assistant ─── -->
+      <div id="project-voice" class="project-card rounded-2xl overflow-hidden">
+        <div class="px-8 pt-8 pb-6 border-b border-white/6">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="mono text-xs text-slate-500">Project 5</span>
+            <span class="w-px h-3 bg-white/15"></span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/15 font-medium">Real-time</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-400 border border-white/8 font-medium">Streaming</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-slate-700/60 text-slate-400 border border-white/8 font-medium">WebSockets</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Real-Time Voice Assistant — Every Millisecond Accounted For</h3>
+          <p class="text-slate-400 text-sm max-w-2xl leading-relaxed">
+            A full-duplex voice pipeline — browser microphone to spoken response — engineered around three hard problems: streaming end-to-end without buffering, latency budgeted and visualised per component, and resilient behaviour when providers go down or time out.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-0">
+          <!-- Left: detail -->
+          <div class="px-8 py-7 border-r border-white/6">
+            <p class="mono text-xs text-amber-400 uppercase tracking-wider mb-4">Engineering decisions</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">Streaming end-to-end:</span> Browser → Deepgram ASR → Claude → Cartesia TTS → browser speaker with no synchronous buffering at any stage. Interim transcripts forwarded to UI immediately.</span>
+              </li>
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">Latency budget decomposed:</span> ASR, TTFT, generation, and TTS each measured separately. The deliverable is "1.2s total, here's exactly where it goes" — not just a headline number.</span>
+              </li>
+              <li class="flex gap-3 text-sm">
+                <span class="text-amber-400 flex-none mt-0.5">▸</span>
+                <span class="text-slate-300"><span class="text-white font-medium">Graceful degradation:</span> Timeout handling so nothing blocks indefinitely. Fallback responses per provider failure. Replay mode feeds recorded audio back through the pipeline for debugging without a live session.</span>
+              </li>
+            </ul>
+
+            <div class="grid grid-cols-3 gap-3 p-4 rounded-xl bg-slate-900 border border-white/6 mb-7">
+              <div class="text-center"><div class="stat-num text-white" style="font-size:1.5rem;">&lt;1.2s</div><div class="text-xs text-slate-500 mt-1">end-to-end</div></div>
+              <div class="text-center border-x border-white/6"><div class="stat-num text-white" style="font-size:1.5rem;">3</div><div class="text-xs text-slate-500 mt-1">provider stages</div></div>
+              <div class="text-center"><div class="stat-num text-green-400" style="font-size:1.1rem;margin-top:4px;">Full<br />duplex</div><div class="text-xs text-slate-500 mt-1">WebSocket</div></div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="sbadge hi">Deepgram ASR</span>
+              <span class="sbadge hi">Claude API</span>
+              <span class="sbadge hi">Cartesia TTS</span>
+              <span class="sbadge">FastAPI</span>
+              <span class="sbadge">WebSockets</span>
+              <span class="sbadge">Web Audio API</span>
+            </div>
+            <a href="https://github.com" target="_blank" rel="noopener" class="btn-sm ghost">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+
+          <!-- Right: latency vis -->
+          <div class="px-8 py-7 bg-slate-950/40">
+            <p class="mono text-xs text-slate-500 uppercase tracking-wider mb-5">Latency Breakdown (per request)</p>
+
+            <div class="space-y-4 mb-6">
+              <div>
+                <div class="flex justify-between mono text-xs mb-1.5">
+                  <span class="text-slate-300">Deepgram ASR</span>
+                  <span class="text-blue-400">~280 ms  (23%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-blue-500/60" style="width:23%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mono text-xs mb-1.5">
+                  <span class="text-slate-300">Claude — time to first token</span>
+                  <span class="text-violet-400">~340 ms  (28%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-violet-500/60" style="width:28%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mono text-xs mb-1.5">
+                  <span class="text-slate-300">Claude — generation</span>
+                  <span class="text-amber-400">~380 ms  (32%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-amber-500/60" style="width:32%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mono text-xs mb-1.5">
+                  <span class="text-slate-300">Cartesia TTS</span>
+                  <span class="text-green-400">~200 ms  (17%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full bg-green-500/60" style="width:17%"></div>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-white/8 flex justify-between mono text-xs">
+                <span class="text-white font-medium">Total</span>
+                <span class="text-white font-semibold">~1,200 ms</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-slate-900 border border-white/8 p-4">
+              <p class="mono text-xs text-slate-500 uppercase tracking-wider mb-3">Failure Handling</p>
+              <div class="mono text-xs text-slate-400 space-y-1.5">
+                <div class="flex gap-2"><span class="text-slate-600">ASR timeout  →</span><span>graceful fallback, no hang</span></div>
+                <div class="flex gap-2"><span class="text-slate-600">LLM timeout  →</span><span>"processing, one moment" response</span></div>
+                <div class="flex gap-2"><span class="text-slate-600">TTS failure  →</span><span>text-only fallback</span></div>
+                <div class="flex gap-2"><span class="text-slate-600">Replay mode  →</span><span>debug with recorded audio</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ SKILLS ═══════════════════ -->
+  <section id="skills" class="section-divider py-24 sm:py-32">
+    <div class="mx-auto max-w-6xl px-6">
+
+      <div class="mb-12">
+        <p class="mono text-amber-400 text-xs tracking-widest uppercase mb-5">Skills</p>
+        <h2 class="text-4xl font-bold tracking-tight">What I work with</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="rounded-xl border border-white/7 bg-slate-900/50 p-6">
+          <h3 class="text-xs font-semibold text-amber-400 uppercase tracking-widest mb-4">Languages</h3>
+          <div class="flex flex-wrap gap-2"><span class="sbadge">Python</span><span class="sbadge">PySpark</span><span class="sbadge">SQL</span><span class="sbadge">R</span></div>
+        </div>
+
+        <div class="rounded-xl border border-white/7 bg-slate-900/50 p-6">
+          <h3 class="text-xs font-semibold text-amber-400 uppercase tracking-widest mb-4">LLMs &amp; Orchestration</h3>
+          <div class="flex flex-wrap gap-2"><span class="sbadge">LangChain</span><span class="sbadge">LangGraph</span><span class="sbadge">OpenAI</span><span class="sbadge">Claude API</span><span class="sbadge">GPT-4</span><span class="sbadge">BERT</span><span class="sbadge">Ollama</span><span class="sbadge">HuggingFace</span><span class="sbadge">DeepSeek</span></div>
+        </div>
+
+        <div class="rounded-xl border border-white/7 bg-slate-900/50 p-6">
+          <h3 class="text-xs font-semibold text-amber-400 uppercase tracking-widest mb-4">RAG &amp; Vector Search</h3>
+          <div class="flex flex-wrap gap-2"><span class="sbadge">ChromaDB</span><span class="sbadge">Pinecone</span><span class="sbadge">Weaviate</span><span class="sbadge">BM25</span><span class="sbadge">FAISS</span><span class="sbadge">RAGAS</span><span class="sbadge">LangSmith</span><span class="sbadge">Cohere Reranker</span></div>
+        </div>
+
+        <div class="rounded-xl border border-white/7 bg-slate-900/50 p-6">
+          <h3 class="text-xs font-semibold text-amber-400 uppercase tracking-widest mb-4">ML &amp; Deep Learning</h3>
+          <div class="flex flex-wrap gap-2"><span class="sbadge">TensorFlow</span><span class="sbadge">PyTorch</span><span class="sbadge">Keras</span><span class="sbadge">Transformers</span><span class="sbadge">CNN · RNN · LSTM</span><span class="sbadge">XGBoost</span><span class="sbadge">Random Forest</span><span class="sbadge">QLoRA / LoRA</span></div>
+        </div>
+
+        <div class="rounded-xl border border-white/7 bg-slate-900/50 p-6">
+          <h3 class="text-xs font-semibold text-amber-400 uppercase tracking-widest mb-4">Cloud &amp; MLOps</h3>
+          <div class="flex flex-wrap gap-2"><span class="sbadge">AWS SageMaker</span><span class="sbadge">AWS Bedrock</span><span class="sbadge">EC2 / S3 / Lambda</span><span class="sbadge">Azure</span><span class="sbadge">Docker</span><span class="sbadge">MLFlow</span></div>
+        </div>
+
+        <div class="rounded-xl border border-white/7 bg-slate-900/50 p-6">
+          <h3 class="text-xs font-semibold text-amber-400 uppercase tracking-widest mb-4">Agentic AI &amp; Advanced</h3>
+          <div class="flex flex-wrap gap-2"><span class="sbadge">Agentic AI</span><span class="sbadge">MCP</span><span class="sbadge">Multi-agent systems</span><span class="sbadge">Prompt engineering</span><span class="sbadge">DPO / RLHF</span><span class="sbadge">Knowledge distillation</span><span class="sbadge">CI/CD eval gates</span></div>
+        </div>
+
+        <div class="rounded-xl border border-white/7 bg-slate-900/50 p-6 sm:col-span-2 lg:col-span-3">
+          <h3 class="text-xs font-semibold text-amber-400 uppercase tracking-widest mb-4">Data Science &amp; Analysis</h3>
+          <div class="flex flex-wrap gap-2"><span class="sbadge">Pandas</span><span class="sbadge">NumPy</span><span class="sbadge">Sklearn</span><span class="sbadge">Matplotlib · Seaborn · Plotly</span><span class="sbadge">NLTK · spaCy</span><span class="sbadge">OpenCV</span><span class="sbadge">Flask · FastAPI · Streamlit</span><span class="sbadge">Statistics · ANOVA · Regression</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ CONTACT ═══════════════════ -->
+  <section id="contact" class="section-divider py-24 sm:py-32">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-xl">
+        <p class="mono text-amber-400 text-xs tracking-widest uppercase mb-5">Contact</p>
+        <h2 class="text-4xl font-bold tracking-tight mb-5">
+          Let's build something<br /><span class="amber-gradient">production-grade</span>
+        </h2>
+        <p class="text-slate-400 leading-relaxed mb-10 text-sm">
+          I'm looking for Senior AI Engineer roles where production quality is the baseline, not the stretch goal. If you're building systems that need to hold up — RAG pipelines, fine-tuning workflows, real-time AI — I'd like to talk.
+        </p>
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+          <a href="mailto:abhinandan.nuli26@gmail.com" class="btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z" /><path d="m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z" /></svg>
+            abhinandan.nuli26@gmail.com
+          </a>
+          <a href="https://github.com/AbhinandanN2025" target="_blank" rel="noopener" class="btn-ghost">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/abhinandan-nuli/" target="_blank" rel="noopener" class="btn-ghost">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="tel:+919353522422" class="btn-ghost">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 16.352V17.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z" clip-rule="evenodd" /></svg>
+            +91 93535 22422
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="section-divider py-8">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="mono text-xs text-slate-600">© 2026 Abhinandan Nuli</p>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/AbhinandanN2025" target="_blank" class="text-xs text-slate-600 hover:text-slate-400 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/abhinandan-nuli/" target="_blank" class="text-xs text-slate-600 hover:text-slate-400 transition-colors">LinkedIn</a>
+        <a href="mailto:abhinandan.nuli26@gmail.com" class="text-xs text-slate-600 hover:text-slate-400 transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 24), { passive: true });
+
+    // Mobile menu
+    document.getElementById('mobileBtn').addEventListener('click', () =>
+      document.getElementById('mobileMenu').classList.toggle('hidden'));
+    document.querySelectorAll('#mobileMenu a').forEach(a =>
+      a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+  </script>
+
+</body>
+</html>
